@@ -4,7 +4,7 @@
  * and open the template in the editor.
  */
 package Conexion;
-
+import Conexion.conexion;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -83,7 +83,7 @@ public class Libros {
      * Carga todos los libros en una JTable.
      */
     public void mostrarLibros(JTable tabla){
-        Conexion c=new Conexion();
+        conexion c=new conexion();
         c.establecerconexion();
         DefaultTableModel modelo=new DefaultTableModel();//
         String sql="";
@@ -133,7 +133,7 @@ public class Libros {
         RFC_edi = cajaRFC.getText();
         
 
-        Conexion c = new Conexion();
+        conexion c = new conexion();
         String sql = "INSERT INTO Biblioteca_Escolar.libro (id_libro, nombre, ISBN, anio, edicion,cantidad,RFC_editorial) VALUES (?, ?, ?, ?, ?,?,?)";
 
         try (Connection con = c.establecerconexion();
@@ -158,7 +158,7 @@ public class Libros {
      * Actualiza los datos de un libro, incluyendo su ID si es válido.
      */
     public void actualizarLibro(int idAnterior, int idNuevo, String nombreL, String ISBN, int year, int edicion,int cantidad, String RFC) {
-        Conexion c = new Conexion();
+        conexion c = new conexion();
 
         try (Connection con = c.establecerconexion()) {
 
@@ -201,7 +201,7 @@ public class Libros {
      * Elimina un libro por su ID.
      */
     public void eliminarLibro(int id) {
-        Conexion c = new Conexion();
+        conexion c = new conexion();
         String sql = "DELETE FROM Biblioteca_Escolar.libro WHERE id_libro = ?";
 
         try (Connection con = c.establecerconexion();
@@ -225,7 +225,7 @@ public class Libros {
      * Búsqueda global por cualquier campo.
      */
     public void buscarGlobal(JTable tabla, String textoBuscado) {
-        Conexion c = new Conexion();
+        conexion c = new conexion();
         DefaultTableModel modelo = new DefaultTableModel(
             new String[]{"ID", "Nombre", "ISBN", "Anio", "Edicion", "RFC"}, 0
         );

@@ -4,7 +4,7 @@
  * and open the template in the editor.
  */
 package Conexion;
-
+import Conexion.conexion;
 import java.sql.ResultSet;
 import java.sql.Statement;
 import java.util.Date;
@@ -51,7 +51,7 @@ public class Devolucion {
         this.fecha_dev = fecha_dev;
     }
     public void mostrardevoluciones(JTable tabla){
-        Conexion c=new Conexion();
+        conexion c=new conexion();
         c.establecerconexion();
         DefaultTableModel modelo=new DefaultTableModel();//
         String sql="";
@@ -77,7 +77,6 @@ public class Devolucion {
         }catch(Exception e){
             //System.out.println("Error");
             JOptionPane.showMessageDialog(null,"Error"+e);
-        
         }        
     }
     

@@ -4,7 +4,8 @@
  * and open the template in the editor.
  */
 package Registros;
-
+import Conexion.Devolucion;
+import Conexion.Prestamo;
 import Conexion.conexion;
 import Inicio.VentanaPrin;
 import java.awt.Dimension;
@@ -36,7 +37,12 @@ public class Registros extends javax.swing.JFrame {
         
         mostrarFechaEnVivo();
         ajustarPantalla();
-        //cargarClientes();
+        
+        Devolucion dev = new Devolucion();
+        dev.mostrardevoluciones(jTable3);
+        
+        Prestamo pres = new Prestamo();
+        pres.mostrarPrestamos(jTable1);
     }
     private void ajustarPantalla() {
         Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
@@ -61,7 +67,6 @@ public class Registros extends javax.swing.JFrame {
             g.drawImage(imagenFondo, 0, 0, getWidth(), getHeight(), this);
         }
     }
-
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
